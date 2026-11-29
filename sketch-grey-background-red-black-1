@@ -1,0 +1,88 @@
+
+let percents; // percentages not vuln
+
+let r = 9; // set red value
+let g = 0.1; // set green value
+let b = 0.2; // set blue value
+let y = 50; // start at the top
+
+function preload() {
+  // load data from file
+      // percents = loadTable("cve_3.csv", "csv", "header");
+        percents = loadTable("ai_incidents.csv", "csv", "header");
+
+}
+
+function setup() {
+  createCanvas(1600, 1200);
+  background(100);
+  
+  // for (let row = 0; row < percents.getRowCount(); row++) {
+   for (let row = percents.getRowCount() -1 ; row >= 0; row--) {
+    // print PercentNotVuln values in console just for fun lol 
+      print(percents.getString(row,0))
+    print(percents.getString(row,1)) // low
+        // print(percents.getString(row,2)) // med
+        //     print(percents.getString(row,3)) // high
+        //       print(percents.getString(row,4)) // critical
+
+
+    // draw some lines for each percent
+    
+    // set the colour based on x and y (x is row, 0. y is row, 1)
+    // low vulns
+    stroke(r * percents.getString(row, 1), g * 2 * percents.getString(row,1), b * 8 * percents.getString(row, 1));
+     
+    print(r * 1 * percents.getString(row, 1), g * percents.getString(row,1), b * 0.8 * percents.getString(row, 1))
+    // print(r * 0.01 * percents.getString(row, 2), g * percents.getString(row,1) )
+        // stroke(r * 0.1 * percents.getString(row, 2), g * percents.getString(row,2), b * 8 * percents.getString(row, 2));
+
+        // stroke(percents.getString(row, 3) / 10, percents.getString(row,3) / 10, percents.getString(row, 3) / 10);
+
+    strokeWeight(1)
+    // OPAQUE
+    // create the actual line
+
+     for (let x = 0; x < percents.getString(row,1) ; x++) 
+     {
+    line(100, y, width-10, x+10)  
+     }
+     
+    line(100, y, width, y-10)
+     
+    // line(100, y, width, y-20)
+
+    // line(100, y, width, y)
+
+    // line(0, 10, height, y)
+    // line(0, 100, y, height)
+
+
+    // line(height, y, 0, width);
+         line(0, width, y, width);
+
+
+    // // medium vulns
+    // stroke(r * percents.getString(row, 2), g * 60 * percents.getString(row,2), b * percents.getString(row, 0));
+    // strokeWeight(20)
+    //   // create the actual line
+    // line(0, y + 50, height, y);
+
+    //  // medium vulns
+    // stroke(r * percents.getString(row, 3), g * 60 * percents.getString(row,3), b * percents.getString(row, 3));
+    // strokeWeight(20)
+    //   // create the actual line
+    // line(0, y + 100, height, y);
+    
+    // print text
+        if (percents.getString(row, 0) % 2 == 0 || 1) {
+        textSize(20);
+        fill(255, 255, 255);
+        text(percents.getString(row, 0), 1, y);
+                  text(percents.getString(row, 1), 100, y);
+
+      }
+        // increment y per row
+    y+=40
+  }
+}
