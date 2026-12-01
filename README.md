@@ -6,5 +6,10 @@ Original data source: https://incidentdatabase.ai/research/snapshots/#:~:text=20
 
 ![number of ai related incidents per year](/Works/works1.png)
 
-
 ![number of ai related incidents per year](/Works/works2.png)
+
+![number of ai related incidents per year](/Works/works3.png)
+
+![number of ai related incidents per year](/Works/works4.png)
+
+![number of ai related incidents per year](/Works/works5.png)
