@@ -3,3 +3,8 @@ Original data source: https://incidentdatabase.ai/research/snapshots/#:~:text=20
 
 
 ![number of ai related incidents per year](/ai-vulns.png)
+
+![number of ai related incidents per year](/Works/works1.png)
+
+
+![number of ai related incidents per year](/Works/works2.png)
